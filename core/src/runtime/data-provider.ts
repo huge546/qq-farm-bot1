@@ -244,6 +244,33 @@ function createDataProvider(options: DataProviderOptions) {
         operateMugeActivity: (accountRef: string, action: string, input: any) => callWorkerApi(resolveAccountRefId(accountRef), 'operateMugeActivity', action, input),
         getMilkTeaActivity: (accountRef: string, page: string, input: any) => callWorkerApi(resolveAccountRefId(accountRef), 'getMilkTeaActivity', page, input),
         operateMilkTeaActivity: (accountRef: string, action: string, input: any) => callWorkerApi(resolveAccountRefId(accountRef), 'operateMilkTeaActivity', action, input),
+        getCloseFriendOverview: (accountRef: string, force?: boolean) => (
+            callWorkerApi(resolveAccountRefId(accountRef), 'getCloseFriendOverview', force === true)
+        ),
+        applyCloseFriend: (accountRef: string, gid: unknown, relationType?: unknown) => (
+            callWorkerApi(resolveAccountRefId(accountRef), 'applyCloseFriend', gid, relationType)
+        ),
+        acceptCloseFriend: (accountRef: string, gid: unknown) => (
+            callWorkerApi(resolveAccountRefId(accountRef), 'acceptCloseFriend', gid)
+        ),
+        rejectCloseFriend: (accountRef: string, gid: unknown) => (
+            callWorkerApi(resolveAccountRefId(accountRef), 'rejectCloseFriend', gid)
+        ),
+        dissolveCloseFriend: (accountRef: string, gid: unknown) => (
+            callWorkerApi(resolveAccountRefId(accountRef), 'dissolveCloseFriend', gid)
+        ),
+        setCloseFriendRemark: (accountRef: string, gid: unknown, remark: unknown) => (
+            callWorkerApi(resolveAccountRefId(accountRef), 'setCloseFriendRemark', gid, remark)
+        ),
+        claimCloseFriendReward: (accountRef: string, gid: unknown, eventType: unknown) => (
+            callWorkerApi(resolveAccountRefId(accountRef), 'claimCloseFriendReward', gid, eventType)
+        ),
+        markCloseFriendInteractionsViewed: (accountRef: string, page: unknown) => (
+            callWorkerApi(resolveAccountRefId(accountRef), 'markCloseFriendInteractionsViewed', page)
+        ),
+        markCloseFriendApplicationsViewed: (accountRef: string, gids: unknown) => (
+            callWorkerApi(resolveAccountRefId(accountRef), 'markCloseFriendApplicationsViewed', gids)
+        ),
         getShareRewardActivity: (accountRef: string, activityId: string) => callWorkerApi(resolveAccountRefId(accountRef), 'getShareRewardActivity', activityId),
         operateShareRewardActivity: (accountRef: string, activityId: string, action: string, input: any) => callWorkerApi(resolveAccountRefId(accountRef), 'operateShareRewardActivity', activityId, action, input),
         getAutumnActivity: (accountRef: string, key: string) => callWorkerApi(resolveAccountRefId(accountRef), 'getAutumnActivity', key),

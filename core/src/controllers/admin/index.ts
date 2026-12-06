@@ -16,6 +16,7 @@ const { createModuleLogger } = require('../../services/logger');
 const { createAdminContext } = require('./context');
 const { mountAuthRoutes } = require('./auth-routes');
 const { mountUserRoutes } = require('./user-routes');
+const { mountBackupRoutes } = require('./backup-routes');
 const { mountAccountRoutes } = require('./account-routes');
 const { mountFarmRoutes } = require('./farm-routes');
 const { mountFriendRoutes } = require('./friend-routes');
@@ -23,6 +24,7 @@ const { mountActivityCenterRoutes } = require('./activity-center-routes');
 const { mountCommerceRoutes } = require('./commerce-routes');
 const { mountWxLoginRoutes } = require('./wx-login-routes');
 const { mountQqLoginRoutes } = require('./qq-login-routes');
+const { mountCloseFriendRoutes } = require('./close-friend-routes');
 const {
     setupSocketIO,
     emitRealtimeStatus: _emitStatus,
@@ -76,6 +78,7 @@ function startAdminServer(dataProvider: any): void {
     // Mount route modules
     mountAuthRoutes(app, ctx);
     mountUserRoutes(app, ctx);
+    mountBackupRoutes(app, ctx);
     mountWxLoginRoutes(app, ctx);
     mountQqLoginRoutes(app, ctx);
     mountFarmRoutes(app, ctx);
@@ -83,6 +86,7 @@ function startAdminServer(dataProvider: any): void {
     mountAccountRoutes(app, ctx);
     mountActivityCenterRoutes(app, ctx);
     mountCommerceRoutes(app, ctx);
+mountCloseFriendRoutes(app, ctx);
 
     // SPA fallback
     app.get('*', (req: any, res: any) => {

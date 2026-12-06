@@ -60,6 +60,7 @@ async function loadProto(): Promise<void> {
         getResourcePath('proto', 'mutantpb.proto'),
         getResourcePath('proto', 'miscpb.proto'),
         getResourcePath('proto', 'achievepb.proto'),
+        getResourcePath('proto', 'closefriendpb.proto'),
     ], { keepCase: true });
 
     // 网关
@@ -262,6 +263,50 @@ async function loadProto(): Promise<void> {
     types.GetInteractInfoReply = root.lookupType('gamepb.interactpb.GetInteractInfoReply');
     types.GetInteractSummaryRequest = root.lookupType('gamepb.interactpb.GetInteractSummaryRequest');
     types.GetInteractSummaryReply = root.lookupType('gamepb.interactpb.GetInteractSummaryReply');
+
+    // 密友（CloseFriendService）：关系、申请、候选、互助记录、每周额度与写操作。
+    types.FarmSocialEvent = root.lookupType('gamepb.plantpb.FarmSocialEvent');
+    for (const name of [
+        'CheckIntimacyWeeklyLimitRequest',
+        'CheckIntimacyWeeklyLimitReply',
+        'CloseFriendStats',
+        'CloseFriend',
+        'GetCloseFriendsRequest',
+        'GetCloseFriendsReply',
+        'CloseFriendApplication',
+        'GetCloseFriendApplicationsRequest',
+        'GetCloseFriendApplicationsReply',
+        'CloseFriendCandidate',
+        'GetCloseFriendCandidatesRequest',
+        'GetCloseFriendCandidatesReply',
+        'CloseFriendRelationState',
+        'CloseFriendBrief',
+        'CloseFriendInteraction',
+        'GetCloseFriendInteractionsRequest',
+        'GetCloseFriendInteractionsReply',
+        'CloseFriendIntimacyChangeNotify',
+        'ApplyCloseFriendRequest',
+        'ApplyCloseFriendReply',
+        'AcceptCloseFriendRequest',
+        'AcceptCloseFriendReply',
+        'RejectCloseFriendRequest',
+        'RejectCloseFriendReply',
+        'DissolveCloseFriendRequest',
+        'DissolveCloseFriendReply',
+        'CloseFriendResult',
+        'ClaimCloseFriendRewardRequest',
+        'ClaimCloseFriendRewardReply',
+        'SetCloseFriendRemarkRequest',
+        'SetCloseFriendRemarkReply',
+        'MarkCloseFriendApplicationsViewedRequest',
+        'MarkCloseFriendApplicationsViewedReply',
+        'MarkCloseFriendCandidatesViewedRequest',
+        'MarkCloseFriendCandidatesViewedReply',
+        'MarkCloseFriendInteractionsViewedRequest',
+        'MarkCloseFriendInteractionsViewedReply',
+    ]) {
+        types[name] = root.lookupType(`gamepb.closefriendpb.${name}`);
+    }
 
     // 分享
     types.GetInviteInfoRequest = root.lookupType('gamepb.sharepb.GetInviteInfoRequest');

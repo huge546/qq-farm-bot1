@@ -14,6 +14,7 @@ import { computed, ref, watch } from 'vue'
 import api, { getApiErrorMessage } from '@/api'
 import CareerHarvestSteal from '@/components/CareerHarvestSteal.vue'
 import ConfirmModal from '@/components/ConfirmModal.vue'
+import CloseFriendPanel from '@/components/friends/CloseFriendPanel.vue'
 import LandCard from '@/components/LandCard.vue'
 import PageTabs from '@/components/PageTabs.vue'
 import BaseButton from '@/components/ui/BaseButton.vue'
@@ -129,6 +130,7 @@ function openGidListModal() {
 
 const TABS = [
   { key: 'friends', label: '好友列表', icon: 'i-carbon-user-multiple' },
+  { key: 'closefriend', label: '密友', icon: 'i-carbon-favorite' },
   { key: 'blacklist', label: '好友黑名单', icon: 'i-carbon-rule-cancelled' },
   { key: 'visitors', label: '最近访客', icon: 'i-carbon-recently-viewed' },
 ] as const
@@ -1290,6 +1292,8 @@ async function handleBatchAddKnownFriendGids() {
           </div>
         </div>
       </div>
+
+      <CloseFriendPanel v-else-if="activeTab === 'closefriend'" />
 
       <div v-else-if="activeTab === 'visitors'" class="space-y-4">
         <div class="flex flex-wrap items-center gap-2">

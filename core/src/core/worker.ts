@@ -1221,6 +1221,33 @@ async function handleApiCall(msg: any): Promise<void> {
                 case 'operateMilkTeaActivity':
                     result = await require('../services/milk-tea').operateMilkTeaActivity(args[0], args[1]);
                     break;
+                case 'getCloseFriendOverview':
+                    result = await require('../services/close-friend').getCloseFriendOverview({ force: args[0] === true });
+                    break;
+                case 'applyCloseFriend':
+                    result = await require('../services/close-friend').applyCloseFriend(args[0], args[1]);
+                    break;
+                case 'acceptCloseFriend':
+                    result = await require('../services/close-friend').acceptCloseFriend(args[0]);
+                    break;
+                case 'rejectCloseFriend':
+                    result = await require('../services/close-friend').rejectCloseFriend(args[0]);
+                    break;
+                case 'dissolveCloseFriend':
+                    result = await require('../services/close-friend').dissolveCloseFriend(args[0]);
+                    break;
+                case 'setCloseFriendRemark':
+                    result = await require('../services/close-friend').setCloseFriendRemark(args[0], args[1]);
+                    break;
+                case 'claimCloseFriendReward':
+                    result = await require('../services/close-friend').claimCloseFriendReward(args[0], args[1]);
+                    break;
+                case 'markCloseFriendInteractionsViewed':
+                    result = await require('../services/close-friend').markInteractionsViewed(args[0]);
+                    break;
+                case 'markCloseFriendApplicationsViewed':
+                    result = await require('../services/close-friend').markApplicationsViewed(args[0]);
+                    break;
                 case 'getShareRewardActivity':
                     result = await require('../services/share-reward-activity').getShareRewardActivity(args[0]);
                     break;
