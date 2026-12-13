@@ -19,6 +19,7 @@ const { createCharityActivityService } = require('./activity-center/charity');
 const { createQixiActivityService } = require('./activity-center/qixi');
 const { createQingMeiActivityService } = require('./activity-center/qingmei');
 const { createPetDiaryService } = require('./activity-center/pet-diary');
+const { createTravelService } = require('./activity-center/travel');
 const { createYishuHuanfuActivityService } = require('./activity-center/yishuhuanfu');
 const {
     createEmptyCharityRedFlowerState,
@@ -566,6 +567,13 @@ async function getCurrentYishuHuanfuActivity() {
     return yishuHuanfuService.getCurrentYishuHuanfuActivity();
 }
 
+// 川蜀纪行 · 宠物旅行（活动 2026122500/2026122501）。
+// serializeMutation 是函数声明，实例化时已提升可用。
+const travelService = createTravelService({
+    types, sendMsgAsync, getBag, getBagItems, getServerTimeSec,
+    int64String, int64Number, itemDto, businessError, serializeMutation,
+});
+
 function serializeMutation<T>(operation: () => Promise<T>): Promise<T> {
     const result = mutationTail.then(operation, operation);
     mutationTail = result.then(() => undefined, () => undefined);
@@ -628,5 +636,23 @@ module.exports = {
     scanYishuHuanfuFriendShops: yishuHuanfuService.scanYishuHuanfuFriendShops,
     exchangeYishuHuanfuGoods: yishuHuanfuService.exchangeYishuHuanfuGoods,
     shareYishuHuanfuShop: yishuHuanfuService.shareYishuHuanfuShop,
+    // 川蜀纪行 · 宠物旅行
+    getTravelActivity: travelService.getTravelActivity,
+    getTravelMap: travelService.getTravelMap,
+    getTravelDiaries: travelService.getTravelDiaries,
+    getTravelPass: travelService.getTravelPass,
+    getTravelCardHolders: travelService.getTravelCardHolders,
+    claimTravelPass: travelService.claimTravelPass,
+    placeTravelItem: travelService.placeTravelItem,
+    sendTravelInvite: travelService.sendTravelInvite,
+    acceptTravelInvite: travelService.acceptTravelInvite,
+    refuseTravelInvite: travelService.refuseTravelInvite,
+    claimTravelInitialItem: travelService.claimTravelInitialItem,
+    claimTravelLetter: travelService.claimTravelLetter,
+    claimTravelSettle: travelService.claimTravelSettle,
+    buyTravelFood: travelService.buyTravelFood,
+    unlockTravelCard: travelService.unlockTravelCard,
+    withdrawTravelDog: travelService.withdrawTravelDog,
+    deployTravelDog: travelService.deployTravelDog,
 };
 
